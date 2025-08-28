@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Quicksand&display=swap" rel="stylesheet">
+  <script src='https://cdn.tailwindcss.com/3.2.0'></script>
+  <script src="./tailwind.config.js"></script>
+  <script src="./script.js"></script>
+  <link rel="icon" type="image/png" href="./img/logo-inis25.png" />
+  <title>Tugas</title>
+  <style>
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+
+    @keyframes shimmerText {
+      0% {
+        background-position: -150% center;
+      }
+
+      100% {
+        background-position: 150% center;
+      }
+    }
+
+    .shimmer-text {
+      background: linear-gradient(120deg,
+          #8b5a2b 0%,
+          #8b5a2b 40%,
+          #fff 48%,
+          #8b5a2b 56%,
+          #8b5a2b 100%);
+      background-size: 300% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4s linear infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col" style="background: linear-gradient(to bottom, #D2A679, #FFF0C9);">
+  <main class="flex-grow flex flex-col items-center pt-[100px]">
+    <!-- Navbar Desktop -->
+    <nav
+      class="fixed top-0 left-1/2 transform -translate-x-1/2 w-[90%] max-w-[1756px] h-[80px] bg-[#8B5A2B] rounded-[30px] flex items-center justify-between px-8 hidden lg:flex z-[9999] shadow-lg">
+      <div class="flex items-center gap-3">
+        <img src="./img/logo-inis25.png" alt="Logo Inisiasi" class="w-10 h-10 object-contain" />
+        <div class="text-white text-xl font-pirata tracking-widest">INISIASI
+          FTI UAJY</div>
+      </div>
+      <div class="flex gap-10 font-quicksand">
+        <a href="/"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Beranda</a>
+        <a href="/peserta"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Peserta</a>
+        <a href="/media"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Media</a>
+        <a href="/tugas"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Tugas</a>
+      </div>
+    </nav>
+    <!-- End Navbar Desktop -->
+
+    <!-- Navbar Mobile -->
+    <div
+      class="fixed top-0 left-1/2 transform -translate-x-1/2 w-[90%] max-w-[600px] h-[70px] bg-[#8B5A2B] rounded-[20px] flex items-center justify-between px-4 lg:hidden z-[9999] shadow-lg">
+      <div class="flex items-center gap-2">
+        <img src="./img/logo-inis25.png" alt="Logo Inisiasi" class="w-8 h-8 object-contain" />
+        <div class="text-white text-xl font-pirata tracking-widest">INISIASI
+          FTI UAJY</div>
+      </div>
+      <button onclick="toggleMenu()" id="menuButton" class="text-white text-xl font-bold toggle-icon mr-2">
+        ☰
+      </button>
+    </div>
+    <!-- Menu Mobile -->
+    <div id="mobileMenu"
+      class="hidden bg-[#8B5A2B] rounded-[20px] w-[90%] max-w-[600px] fixed left-1/2 transform -translate-x-1/2 mt-3 top-[70px] z-[9998] shadow-lg font-quicksand">
+      <a href="/"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Beranda</a>
+      <a href="/peserta"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Peserta</a>
+      <a href="/media"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Media</a>
+      <a href="/tugas"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Tugas</a>
+    </div>
+  </main>
+  <!-- End Navbar Mobile -->
+
+  <!-- Main Content -->
+  <section
+    class="w-full text-[#000086] relative flex flex-col justify-center items-center px-4 pt-16 pb-10 sm:pb-12 lg:pb-16 space-y-6">
+
+    <!-- Judul Utama -->
+    <div class="relative z-20 flex flex-col items-center justify-center">
+      <h1 class="shimmer-text text-[28px] sm:text-[38px] md:text-[40px] lg:text-[60px] xl:text-[72px] 
+        font-pirata uppercase text-center">
+        Tugas
+      </h1>
+    </div>
+
+    <!-- Card Tugas Pra inisiasi-->
+    <!-- Card 1 -->
+    <div class="card bg-[#ffffff] rounded-[24px] w-full max-w-[1400px] p-4 sm:p-6 lg:px-10 xl:px-12 flex flex-col space-y-3">
+      <!-- Header -->
+      <div class="flex items-center space-x-2">
+        <img class="w-[48px] sm:w-[64px] md:w-[80px] h-auto object-cover" src="./img/map.png" alt="Ikon Peta" />
+        <h2 class="shimmer-text text-[#7d4028] font-pirata text-[20px] sm:text-[26px] md:text-[34px]">TWIBBON RESMI INISIASI FTI 2025 </h2>
+      </div>
+
+      <!-- Deskripsi -->
+      <div class="bg-[#ffe5c1] rounded-[12px] w-full px-3 py-3 space-y-2">
+        <h3 class="text-[#7d4028] font-quicksand font-bold text-[16px] sm:text-[20px] md:text-[24px]">DESKRIPSI TUGAS</h3>
+        <p class="text-[#7d4028] font-quicksand font-medium text-[13px] sm:text-[15px] md:text-[17px] leading-[1.5]">
+          Tugas twibbon merupakan salah satu kewajiban bagi mahasiswa baru yang harus dilakukan sebelum Inisiasi FTI 2025 dimulai. Twibbon ini berfungsi sebagai media publikasi dan promosi kegiatan, sekaligus menjadi sarana untuk menunjukkan identitas serta dukungan terhadap pelaksanaan Inisiasi. Melalui postingan twibbon di media sosial pribadi, diharapkan mahasiswa baru dapat berpartisipasi aktif dalam memperkenalkan kegiatan Inisiasi kepada masyarakat luas.
+        </p>
+
+        <!-- Ketentuan -->
+        <div class="ketentuan hidden overflow-hidden mt-3 text-[#7d4028] font-quicksand text-[13px] sm:text-[15px] md:text-[17px] space-y-2">
+          <h3 class="font-bold text-[16px] sm:text-[20px] md:text-[24px]">KETENTUAN TUGAS</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Pengerjaan tugas dilakukan secara individu.</li>
+            <li>Mahasiswa yang mengikuti inisiasi dan panitia inisiasi FTI UAJY 2025 wajib mengunggah twibbon di akun Instagram pribadi.</li>
+            <li>Akun instagram mahasiswa yang mengikuti inisiasi dan panitia inisiasi FTI UAJY 2025 <b>tidak boleh</b> diprivate.</li>
+            <li>Foto yang digunakan di dalam twibbon adalah foto mahasiswa baru itu sendiri tanpa adanya orang lain dalam foto tersebut.</li>
+            <li>Foto wajah untuk twibbon <b>harus</b> terlihat jelas dan tidak menggunakan atribut apapun yang menutupi wajah (masker, kacamata, atau aksesoris lain), kecuali kacamata optik.</li>
+            <li>Pakaian yang digunakan untuk twibbon adalah bebas, sopan dan rapi.</li>
+            <li>Caption dan hastag yang digunakan <b>harus</b> sesuai dengan ketentuan yang berlaku.</li>
+            <li>Jika terdapat kesalahan dalam unggahan twibbon, maka mahasiswa yang bersangkutan akan mendapatkan pengurangan poin.</li>
+          </ul>
+          <h3 class="font-bold text-[16px] sm:text-[20px] md:text-[24px]">ALUR PENGERJAAN</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Mahasiswa baru mengunggah foto yang akan digunakan dalam twibbon.</li>
+            <li>Caption harus sesuai dengan ketentuan yang sudah dibuat oleh Panitia Inisiasi FTI UAJY 2025.</li>
+            <li>Dalam hastag terdapat ketentuan penulisan sesuai dengan kelompok inisiasi mahasiswa baru.</li>
+            <li>Upload twibbon harus disertai dengan men-tag dan mengikuti akun Instagram Inisiasi FTI UAJY, dan 4 lembaga yang ada di FTI UAJY:</li>
+            (1). @inisiasi_ftiuajy<br>
+            (2). @ftiuajy<br>
+            (3). @semaftiuajy<br>
+            (4). @hmtiuajy<br>
+            (5). @himaforka.uajy<br>
+            (6). @himsi.uajy<br>
+          </ul>
+        </div>
+
+        <!-- Tombol -->
+        <button onclick="toggleKetentuan(this)" 
+          class="mt-3 flex items-center gap-2 border border-[#7d4028] text-[#7d4028] 
+          px-3 py-1.5 text-[12px] sm:px-4 sm:py-2 sm:text-[14px] md:text-[15px] 
+          font-quicksand font-semibold rounded-full hover:bg-[#7d4028] hover:text-white transition">
+          Read More
+        </button>
+      </div>
+
+      <!-- Deadline -->
+      <div class="flex flex-col justify-between gap-3 w-full">
+        <div class="bg-[#8b5a2b] w-full lg:w-[50%] h-[40px] rounded-[12px] flex items-center px-3">
+          <p class="text-white font-quicksand font-bold text-[10px] sm:text-[14px] md:text-[16px] leading-snug">
+            DEADLINE 29 AGUSTUS 23.59
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card bg-[#ffffff] rounded-[24px] w-full max-w-[1400px] p-4 sm:p-6 lg:px-10 xl:px-12 flex flex-col space-y-3">
+      <!-- Header -->
+      <div class="flex items-center space-x-2">
+        <img class="w-[48px] sm:w-[64px] md:w-[80px] h-auto object-cover" src="./img/map.png" alt="Ikon Peta" />
+        <h2 class="shimmer-text text-[#7d4028] font-pirata text-[20px] sm:text-[26px] md:text-[34px]">MEMBUAT AKUN TIKTOK KELOMPOK</h2>
+      </div>
+
+      <!-- Deskripsi -->
+      <div class="bg-[#ffe5c1] rounded-[12px] w-full px-3 py-3 space-y-2">
+        <h3 class="text-[#7d4028] font-quicksand font-bold text-[16px] sm:text-[20px] md:text-[24px]">DESKRIPSI TUGAS</h3>
+        <p class="text-[#7d4028] font-quicksand font-medium text-[13px] sm:text-[15px] md:text-[17px] leading-[1.5]">
+          Peserta INISIASI FTI 2025 wajib membuat akun tiktok secara <b>berkelompok,</b> dengan nama akun sesuai dengan nama kelompok dan ada kata “FTI UAJY”.
+        </p>
+
+        <!-- Ketentuan -->
+        <div class="ketentuan hidden overflow-hidden mt-3 text-[#7d4028] font-quicksand text-[13px] sm:text-[15px] md:text-[17px] space-y-2">
+          <h3 class="font-bold text-[16px] sm:text-[20px] md:text-[24px]">KETENTUAN TUGAS</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Username kelompok <b>wajib</b> sesuai dengan nama kelompok dengan format namaelompok_ftiuajy.</li>
+            <li>Akun tiktok tidak boleh <i>diprivate.</i></li>
+            <li>Akun kelompok Wajib mengikuti Akun tiktok @inisiasi.ftiuajy</li>
+            (1). @fti.events
+            (2). @himaforka.uajy
+            (3). @hmti_uajy
+            (4). @himsi.uajy
+            <li>Foto profil dapat dibuat sekreatif dan semenarik mungkin tanpa mengandung unsur SARA, politik, dan pornografi. Foto profil menggunakan warna yang sesuai dengan warna <i>name tag.</i></li>
+            <li>Dilarang menyalahgunakan akun tiktok.</li>
+          </ul>
+        </div>
+
+        <!-- Tombol -->
+        <button onclick="toggleKetentuan(this)" 
+          class="mt-3 flex items-center gap-2 border border-[#7d4028] text-[#7d4028] 
+          px-3 py-1.5 text-[12px] sm:px-4 sm:py-2 sm:text-[14px] md:text-[15px] 
+          font-quicksand font-semibold rounded-full hover:bg-[#7d4028] hover:text-white transition">
+          Read More
+        </button>
+      </div>
+
+      <!-- Deadline -->
+      <div class="flex flex-col justify-between gap-3 w-full">
+        <div class="bg-[#8b5a2b] w-full lg:w-[50%] h-[40px] rounded-[12px] flex items-center px-3">
+          <p class="text-white font-quicksand font-bold text-[10px] sm:text-[14px] md:text-[16px] leading-snug">
+            DEADLINE 29 AGUSTUS 2025 23.59
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card bg-[#ffffff] rounded-[24px] w-full max-w-[1400px] p-4 sm:p-6 lg:px-10 xl:px-12 flex flex-col space-y-3">
+      <!-- Header -->
+      <div class="flex items-center space-x-2">
+        <img class="w-[48px] sm:w-[64px] md:w-[80px] h-auto object-cover" src="./img/map.png" alt="Ikon Peta" />
+        <h2 class="shimmer-text text-[#7d4028] font-pirata text-[20px] sm:text-[26px] md:text-[34px]">FRAME KELOMPOK DAN VIDEO PERKENALAN</h2>
+      </div>
+
+      <!-- Deskripsi -->
+      <div class="bg-[#ffe5c1] rounded-[12px] w-full px-3 py-3 space-y-2">
+        <h3 class="text-[#7d4028] font-quicksand font-bold text-[16px] sm:text-[20px] md:text-[24px]">DESKRIPSI TUGAS</h3>
+        <p class="text-[#7d4028] font-quicksand font-medium text-[13px] sm:text-[15px] md:text-[17px] leading-[1.5]">
+          Mahasiswa peserta inisiasi membuat video tiktok dengan menggunakan frame video sesuai dengan kelompoknya masing-masing. Setiap anggota wajib mengunggah tugas video tersebut ke akun. Berikut merupakan deskripsinya masing-masing.<br>
+          <b>a. Frame video tiktok</b><br>
+          Frame video ini akan digunakan pada semua video tiktok yang diunggah. Seluruh anggota dalam satu kelompok wajib menggunakan frame yang sama.<br>
+          <b>b. Video tiktok</b><br>
+          Masing-masing peserta inisiasi wajib membuat video tiktok. Video tiktok ini berisikan jargon inisiasi, yel-yel kelompok masing-masing, perkenalan diri, dan terakhir menyebutkan <i>role model</i> dari masing-masing mahasiswa beserta alasan memilih <i>role model-nya.</i>
+        </p>
+
+        <!-- Ketentuan -->
+        <div class="ketentuan hidden overflow-hidden mt-3 text-[#7d4028] font-quicksand text-[13px] sm:text-[15px] md:text-[17px] space-y-2">
+          <h3 class="font-bold text-[16px] sm:text-[20px] md:text-[24px]">KETENTUAN TUGAS</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Pengerjaan tugas dilakukan secara individu.</li>
+            <li>Mahasiswa yang mengikuti inisiasi dan panitia inisiasi FTI UAJY 2025 wajib mengunggah twibbon di akun Instagram pribadi.</li>
+            <li>Akun instagram mahasiswa yang mengikuti inisiasi dan panitia inisiasi FTI UAJY 2025 <b>tidak boleh</b> diprivate.</li>
+            <li>Foto yang digunakan di dalam twibbon adalah foto mahasiswa baru itu sendiri tanpa adanya orang lain dalam foto tersebut.</li>
+            <li>Foto wajah untuk twibbon <b>harus</b> terlihat jelas dan tidak menggunakan atribut apapun yang menutupi wajah (masker, kacamata, atau aksesoris lain), kecuali kacamata optik.</li>
+            <li>Pakaian yang digunakan untuk twibbon adalah bebas, sopan dan rapi.</li>
+            <li>Caption dan hastag yang digunakan <b>harus</b> sesuai dengan ketentuan yang berlaku.</li>
+            <li>Jika terdapat kesalahan dalam unggahan twibbon, maka mahasiswa yang bersangkutan akan mendapatkan pengurangan poin.</li>
+            <li>Durasi video maksimal adalah <b>1 menit 30 detik</b>.</li>
+            <li>Editan pada video <b>tidak boleh</b> mengandung unsur SARA ataupun hal-hal yang tidak diinginkan.</li>
+          </ul>
+          <h3 class="font-bold text-[16px] sm:text-[20px] md:text-[24px]">ALUR PENGERJAAN</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Mahasiswa baru mengunggah foto yang akan digunakan dalam twibbon.</li>
+            <li>Caption harus sesuai dengan ketentuan yang sudah dibuat oleh Panitia Inisiasi FTI UAJY 2025.</li>
+            <li>Dalam hastag terdapat ketentuan penulisan sesuai dengan kelompok inisiasi mahasiswa baru.</li>
+            <li>Upload twibbon harus disertai dengan men-tag dan mengikuti akun Instagram Inisiasi FTI UAJY, dan 4 lembaga yang ada di FTI UAJY:
+            @inisiasi_ftiuajy<br>
+            @semaftiuajy<br>
+            @hmtiuajy<br>
+            @himaforka.uajy<br>
+            @himsi.uajy<br>
+            Notes : Disarankan mengunggah video dan poster digital serta twibbon lebih cepat agar tidak terkena limit aplikasi.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tombol -->
+        <button onclick="toggleKetentuan(this)" 
+          class="mt-3 flex items-center gap-2 border border-[#7d4028] text-[#7d4028] 
+          px-3 py-1.5 text-[12px] sm:px-4 sm:py-2 sm:text-[14px] md:text-[15px] 
+          font-quicksand font-semibold rounded-full hover:bg-[#7d4028] hover:text-white transition">
+          Read More
+        </button>
+      </div>
+
+      <!-- Deadline -->
+      <div class="flex flex-col justify-between gap-3 w-full">
+        <div class="bg-[#8b5a2b] w-full lg:w-[50%] h-[40px] rounded-[12px] flex items-center px-3">
+          <p class="text-white font-quicksand font-bold text-[10px] sm:text-[14px] md:text-[16px] leading-snug">
+            DEADLINE 30 AGUSTUS 2025 23.59
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card bg-[#ffffff] rounded-[24px] w-full max-w-[1400px] p-4 sm:p-6 lg:px-10 xl:px-12 flex flex-col space-y-3">
+      <!-- Header -->
+      <div class="flex items-center space-x-2">
+        <img class="w-[48px] sm:w-[64px] md:w-[80px] h-auto object-cover" src="./img/map.png" alt="Ikon Peta" />
+        <h2 class="shimmer-text text-[#7d4028] font-pirata text-[20px] sm:text-[26px] md:text-[34px]">TWIBBON KELOMPOK & INFOGRAFIS DIGITAL</h2>
+      </div>
+
+      <!-- Deskripsi -->
+      <div class="bg-[#ffe5c1] rounded-[12px] w-full px-3 py-3 space-y-2">
+        <h3 class="text-[#7d4028] font-quicksand font-bold text-[16px] sm:text-[20px] md:text-[24px]">DESKRIPSI TUGAS</h3>
+        <p class="text-[#7d4028] font-quicksand font-medium text-[13px] sm:text-[15px] md:text-[17px] leading-[1.5]">
+          Peserta INISIASI FTI 2025 wajib membuat twibbon dan infografis digital berisi harapan untuk perkuliahan dari semester 1 sampai setelah lulus kuliah, beserta langkah konkret yang dapat dilakukan untuk menggapai harapan tersebut.
+        </p>
+
+        <!-- Ketentuan -->
+        <div class="ketentuan hidden overflow-hidden mt-3 text-[#7d4028] font-quicksand text-[13px] sm:text-[15px] md:text-[17px] space-y-2">
+          <h3 class="font-bold text-[16px] sm:text-[20px] md:text-[24px]">KETENTUAN TUGAS</h3>
+          <p class="font-semibold">Infografis Digital:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Pengerjaan tugas bersifat <b>individu</b> tanpa bekerja sama dengan anggota kelompok.</li>
+            <li>Infografis yang dibuat harus merupakan karya orisinil dari peserta Inisiasi 2025 dan <b>tidak mengandung unsur plagiarisme.</b></li>
+            <li>Karya <b>dilarang</b> mengandung unsur SARA, pornografi, dan bahasa yang tidak pantas serta bertentangan dengan norma sosial yang berlaku.</li>
+            <li>Ukuran infografis adalah <b>A4 (210 x 297 mm),</b> dengan orientasi <b>vertikal <i>(potrait)</i></b> dan sisi samping infografis adalah <b><i>background</i> putih.</b></li>
+            <li>Infografis <b>wajib</b> memuat identitas diri peserta di sebelah kiri atas, termasuk <b>nama lengkap, nama kelompok, program studi, dan NPM.</b></li>
+            <li>Infografis wajib mencantumkan <b>logo UAJY</b> dan logo INISIASI 2025 di atas bagian tengah. Untuk logo UAJY diletakkan di sisi <b>kiri tengah atas</b> dan <b>logo Inisiasi</b> diletakkan di <b>sisi kanan tengah atas.</b></li>
+            <li><b>Judul</b> infografis diletakkan <b>di tengah atas,</b> dibuat semenarik mungkin dan sesuai dengan isi infografis.</li>
+            <li>Isi infografis adalah gambaran <b>harapan</b> peserta selama perkuliahan dari <b>semester 1 hingga setelah lulus kuliah,</b> serta <b>langkah-langkah nyata (konkret)</b> yang dilakukan untuk menggapai harapan tersebut.</li>
+            <li>Pengumpulan infografis melalui akun tiktok kelompok oleh masing-masing peserta. Akun tiktok kelompok <b>tidak boleh <i>diprivate.</i></b></li>
+          </ul>
+          <p class="font-semibold">Twibbon Kelompok:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Pengerjaan tugas dilakukan secara <b>kelompok.</b></li>
+            <li>Twibbon dibuat dengan ketentuan terdapat nama lengkap, nama kelompok, prodi. <b>Warna twibbon</b> sesuai dengan warna nametag.</li>
+            <li>Twibbon diupload di akun tiktok kelompok. Akun tiktok kelompok <b>tidak boleh <i>diprivate.</i></b></li>
+            <li><b>Akun kelompok Wajib mengikuti Akun tiktok</b>
+            (1). @inisiasi.ftiuajy<br> 
+            (2). @fti.events<br> 
+            (3). @himaforka.uajy<br> 
+            (4). @hmti_uajy @himsi.uajy</li>
+            <li>Postingan <b>twibbon</b> diletakkan di slide pertama, kemudian <b>infografis digital</b> diletakkan di slide kedua.</li>
+            <li>Twibbon kelompok wajib mencantumkan logo UAJY dan logo INISIASI 2025 di atas bagian tengah. Untuk <b>logo UAJY</b> diletakkan di <b>sisi kiri tengah atas</b> dan <b>logo Inisiasi</b> diletakkan di <b>sisi kanan tengah atas.</b></li>
+            <li>Peserta INISIASI 2025 diperbolehkan mengunggah twibbon & infografis digital dengan <b>musik,</b> <b>namun dilarang menggunakan lagu atau audio yang mengandung bahasa tidak pantas atau kata-kata kasar.</b></li>
+            <li>Foto yang digunakan di dalam twibbon adalah <b>foto peserta INISIASI FTI 2025 itu sendiri</b> tanpa ada orang lain di dalam foto tersebut.</li>
+            <li>Foto wajah untuk twibbon harus terlihat jelas dan tidak menggunakan atribut apapun yang menutupi wajah (masker, kacamata, dll), kecuali kacamata optik.</li>
+            <li>Pakaian yang digunakan untuk twibbon adalah bebas sopan.</li>
+            <li>Caption dan hastag yang digunakan harus sesuai dengan ketentuan yang berlaku. Caption dibuat sekreatif mungkin dengan hastag sebagai berikut.</li>
+            #INISIASIFTIUAJY2025<br>
+            #FTIUAJY<br>
+            #AbhicandraPanditaMurakabi<br>
+            #Kelompok(NamaKelompok)InisiasiFTI2025<br>
+            @inisiasi.ftiuajy @fti.events @himaforka.uajy @hmti_uajy @himsi.uajy
+            <li>Jika terdapat kesalahan dalam unggahan twibbon, maka peserta yang bersangkutan akan mendapatkan pengurangan poin.</li><br>
+            Notes : Disarankan mengunggah video dan poster digital serta twibbon lebih cepat agar tidak terkena limit aplikasi.
+          </ul>
+        </div>
+
+        <!-- Tombol -->
+        <button onclick="toggleKetentuan(this)" 
+          class="mt-3 flex items-center gap-2 border border-[#7d4028] text-[#7d4028] 
+          px-3 py-1.5 text-[12px] sm:px-4 sm:py-2 sm:text-[14px] md:text-[15px] 
+          font-quicksand font-semibold rounded-full hover:bg-[#7d4028] hover:text-white transition">
+          Read More
+        </button>
+      </div>
+
+      <!-- Deadline -->
+      <div class="flex flex-col justify-between gap-3 w-full">
+        <div class="bg-[#8b5a2b] w-full lg:w-[50%] h-[40px] rounded-[12px] flex items-center px-3">
+          <p class="text-white font-quicksand font-bold text-[10px] sm:text-[14px] md:text-[16px] leading-snug">
+            DEADLINE 1 SEPTEMBER 2025 23.59
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer
+    class="bg-[#8B5A2B] text-white w-full pt-10 pb-4 font-quicksand text-[0.95rem] leading-relaxed mt-0 sm:mt-0 lg:mt-6">
+    <div class="max-w-7xl mx-auto px-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- INISIASI -->
+      <div>
+        <h2 class="text-lg lg:text-2xl font-pirata tracking-wide mb-1 uppercase">
+          INISIASI FTI UAJY 2025
+        </h2>
+        <p class="text-gray-300 text-sm lg:text-lg font-normal">
+          FAKULTAS TEKNOLOGI INDUSTRI<br>
+          UNIVERSITAS ATMA JAYA YOGYAKARTA
+        </p>
+      </div>
+      <!-- SOSIAL MEDIA -->
+      <div>
+        <h2 class="text-lg lg:text-2xl font-pirata tracking-wide mb-1 uppercase">
+          SOSIAL MEDIA
+        </h2>
+        <ul class="text-gray-300 space-y-1 text-[0.95rem] lg:text-lg font-normal">
+          <li class="flex items-center gap-2">
+            <svg class="w-[17px] h-[17px] lg:w-5 lg:h-5" fill="#ffffff" viewBox="0 0 256 256">
+              <g transform="scale(10.66667,10.66667)">
+                <path
+                  d="M8,3c-2.761,0 -5,2.239 -5,5v8c0,2.761 2.239,5 5,5h8c2.761,0 5,-2.239 5,-5v-8c0,-2.761 -2.239,-5 -5,-5zM18,5c0.552,0 1,0.448 1,1c0,0.552 -0.448,1 -1,1c-0.552,0 -1,-0.448 -1,-1c0,-0.552 0.448,-1 1,-1zM12,7c2.761,0 5,2.239 5,5c0,2.761 -2.239,5 -5,5c-2.761,0 -5,-2.239 -5,-5c0,-2.761 2.239,-5 5,-5zM12,9c-1.65685,0 -3,1.34315 -3,3c0,1.65685 1.34315,3 3,3c1.65685,0 3,-1.34315 3,-3c0,-1.65685 -1.34315,-3 -3,-3z" />
+              </g>
+            </svg>
+            <a href="https://www.instagram.com/inisiasi_ftiuajy/" target="_blank" class="hover:text-white">
+              Instagram
+            </a>
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-[17px] h-[17px] lg:w-5 lg:h-5" fill="#ffffff" viewBox="0 0 256 256">
+              <g transform="scale(10.66667,10.66667)">
+                <path
+                  d="M21.582,6.186c-0.23,-0.86 -0.908,-1.538 -1.768,-1.768c-1.56,-0.418 -7.814,-0.418 -7.814,-0.418c0,0 -6.254,0 -7.814,0.418c-0.86,0.23 -1.538,0.908 -1.768,1.768c-0.418,1.56 -0.418,5.814 -0.418,5.814c0,0 0,4.254 0.418,5.814c0.23,0.86 0.908,1.538 1.768,1.768c1.56,0.418 7.814,0.418 7.814,0.418c0,0 6.254,0 7.814,-0.418c0.861,-0.23 1.538,-0.908 1.768,-1.768c0.418,-1.56 0.418,-5.814 0.418,-5.814c0,0 0,-4.254 -0.418,-5.814zM10,15.464v-6.928l6,3.464z" />
+              </g>
+            </svg>
+            <a href="https://www.youtube.com/@inisiasiftiuajy" target="_blank" class="hover:text-white">
+              YouTube
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- MAPS -->
+      <div class="sm:col-span-2 lg:col-span-1">
+        <div class="w-full h-40 rounded overflow-hidden mb-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.098128168296!2d110.41612909999999!3d-7.7794195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a59f1fb2f2b45%3A0x20986e2fe9c79cdd!2sUniversitas%20Atma%20Jaya%20Yogyakarta%20-%20Kampus%203%20Gedung%20Bonaventura%20Babarsari!5e0!3m2!1sen!2sid!4v1753247303991!5m2!1sen!2sid"
+            width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="text-gray-300 text-[0.75rem] lg:text-[1rem] font-normal">
+          Jl. Babarsari No.43, Janti, Caturtunggal, Kec. Depok,<br>
+          Kabupaten Sleman, DIY 55281
+        </p>
+      </div>
+    </div>
+    <!-- Copyright -->
+    <div
+      class="border-t border-white mt-6 pt-4 text-center text-[10px] sm:text-xs md:text-sm lg:text-base font-bold text-white">
+      ©2025 by Muldok & IT Inisiasi FTI UAJY 2023. All rights reserved.
+    </div>
+  </footer>
+  <!-- End Footer -->
+</body>
+
+</html>
